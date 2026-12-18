@@ -97,6 +97,10 @@ For each change, define a verification plan that matches that strategy. Generate
 - Check that `git config user.email` is an anonymized GitHub noreply address before committing, and merge pull requests only with an account whose GitHub email is private.
 - If a personal detail has already been pushed, stop and tell the user. Deleting it in a new commit leaves it in history; follow `docs/personal-details-cleanup.md` together with the user.
 
+### Upstream sync: never port telemetry or data collection
+- Never port telemetry, analytics, crash reporting, usage tracking, update-check phone-home, or any other feature that collects or transmits user or device information when syncing or porting from upstream.
+- Audit every upstream commit, pull request, and dependency change for data collection or outbound network calls before merging, and strip or decline any such code.
+
 ### Check legal compliance
 - Ensure code and features adhere to all applicable US federal and state legal requirements for US deployments. Fix technical compliance gaps in code and flag required operational steps (such as registering a DMCA agent with the U.S. Copyright Office) to the user before launch.
 - When you notice code or a planned change that may violate European laws (such as GDPR or ePrivacy), warn the user clearly and log the finding in `TODO.md` under `Deferred work` (or the project's compliance log). Do not assume you should fix European-only issues automatically unless the user asks.
